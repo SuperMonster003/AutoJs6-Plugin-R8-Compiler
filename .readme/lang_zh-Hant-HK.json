@@ -97,7 +97,7 @@
   "h3_license": "授權條款",
   "p_license": "專案原始碼使用 MPL-2.0. R8 和其他第三方組件繼續適用各自的授權條款.",
   "h3_resource_layout": "資源佈局",
-  "p_resource_layout": "`.python/generate_markdown.py` 從 JSON 來源產生全部 10 種語言的 README 與 CHANGELOG (含儲存庫根目錄的 README.md 與 CHANGELOG.md); 修改文件請編輯 JSON 來源而非產生的 Markdown",
+  "p_resource_layout": "`.python/generate_markdown.py` 從 JSON 來源生成全部 10 種語言: README 存放於 `.readme/`, 更新日誌存放於 `app/src/main/assets/doc/`, 根目錄僅保留簡體中文 `README.md`. 修改文件請編輯 JSON 來源並重新生成 Markdown",
   "text_generated_docs_check": "如需在不修改工作區的情況下驗證全部已產生 Markdown 與來源檔案一致，請執行",
   "h3_links": "連結",
   "text_link_autojs6_docs": "AutoJs6 文件",

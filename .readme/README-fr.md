@@ -422,7 +422,7 @@ Le code source du projet est sous licence MPL-2.0. R8 et les autres composants t
 app/src/main/assets/doc/CHANGELOG-*.md
 ```
 
-`.python/generate_markdown.py` génère le README et le CHANGELOG dans les 10 langues (y compris README.md et CHANGELOG.md à la racine du dépôt) à partir de sources JSON ; pour modifier la documentation, éditez les sources JSON plutôt que le Markdown généré.
+`.python/generate_markdown.py` génère les 10 langues depuis JSON: les README dans `.readme/`, les journaux dans `app/src/main/assets/doc/` et le `README.md` chinois simplifié à la racine. Modifiez les sources JSON et régénérez les fichiers Markdown.
 
 Pour vérifier que chaque fichier Markdown généré correspond à sa source sans modifier l'espace de travail, exécutez:
 

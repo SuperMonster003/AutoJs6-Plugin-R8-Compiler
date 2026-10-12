@@ -422,7 +422,7 @@ r8-compiler-api-0.2.0.aar
 app/src/main/assets/doc/CHANGELOG-*.md
 ```
 
-`.python/generate_markdown.py` 从 JSON 源生成全部 10 种语言的 README 与 CHANGELOG (含仓库根目录的 README.md 与 CHANGELOG.md); 修改文档请编辑 JSON 源而非生成的 Markdown.
+`.python/generate_markdown.py` 从 JSON 源生成全部 10 种语言: README 存放在 `.readme/`, 更新日志存放在 `app/src/main/assets/doc/`, 根目录仅保留简体中文 `README.md`. 修改文档请编辑 JSON 源并重新生成 Markdown.
 
 如需在不修改工作区的情况下验证全部生成 Markdown 与源文件一致，请运行:
 

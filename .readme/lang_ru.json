@@ -97,7 +97,7 @@
   "h3_license": "Лицензия",
   "p_license": "Исходный код проекта распространяется по лицензии MPL-2.0. R8 и другие сторонние компоненты остаются под своими лицензиями.",
   "h3_resource_layout": "Структура ресурсов",
-  "p_resource_layout": "`.python/generate_markdown.py` генерирует README и CHANGELOG на всех 10 языках (включая README.md и CHANGELOG.md в корне репозитория) из JSON-источников; чтобы изменить документацию, редактируйте JSON-источники, а не сгенерированный Markdown",
+  "p_resource_layout": "`.python/generate_markdown.py` создает документы на 10 языках из JSON: README в `.readme/`, журналы в `app/src/main/assets/doc/` и только упрощенный китайский `README.md` в корне. Изменяйте JSON-источники и заново создавайте Markdown",
   "text_generated_docs_check": "Чтобы без изменения рабочего дерева проверить соответствие всех сгенерированных Markdown исходникам, выполните",
   "h3_links": "Ссылки",
   "text_link_autojs6_docs": "Документация AutoJs6",

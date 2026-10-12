@@ -422,7 +422,7 @@ r8-compiler-api-0.2.0.aar
 app/src/main/assets/doc/CHANGELOG-*.md
 ```
 
-`.python/generate_markdown.py` が JSON ソースから全 10 言語の README と CHANGELOG (リポジトリルートの README.md と CHANGELOG.md を含む) を生成します; ドキュメントを変更するときは生成された Markdown ではなく JSON ソースを編集してください.
+`.python/generate_markdown.py` は JSON 原稿から全 10 言語を生成します. README は `.readme/`, 変更履歴は `app/src/main/assets/doc/` に保存し, ルートには簡体字中国語の `README.md` のみを置きます. JSON 原稿を編集して Markdown を再生成してください.
 
 生成済み Markdown がすべてソースと一致することをワークツリーを変更せずに確認するには、次を実行します:
 

@@ -422,7 +422,7 @@ The project source is licensed under MPL-2.0. R8 and other third-party component
 app/src/main/assets/doc/CHANGELOG-*.md
 ```
 
-`.python/generate_markdown.py` generates the README and CHANGELOG in all 10 languages (including the repository-root README.md and CHANGELOG.md) from JSON sources; to change the documentation, edit the JSON sources rather than the generated Markdown.
+`.python/generate_markdown.py` generates all 10 languages from JSON sources: README files in `.readme/`, changelogs in `app/src/main/assets/doc/`, and the Simplified Chinese `README.md` at the repository root. Edit the JSON sources and regenerate the Markdown files.
 
 To verify that every generated Markdown file matches its source without modifying the working tree, run:
 

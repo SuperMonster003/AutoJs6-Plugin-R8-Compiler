@@ -159,7 +159,6 @@ def collect_changelogs(outputs, languages, changelogs):
             add_output(outputs, ANDROID_CHANGELOG_DIR / f"CHANGELOG-{name}.md", output)
         if code == LANGUAGE_CODE_DEFAULT:
             add_output(outputs, ANDROID_CHANGELOG_DIR / "CHANGELOG.md", output)
-            add_output(outputs, ROOT / "CHANGELOG.md", output)
 
 
 def collect_outputs(languages, changelogs):
@@ -208,8 +207,22 @@ def parse_args():
     return parser.parse_args()
 
 
+def validate_root_documents(root):
+    extras = sorted(
+        path.name for path in root.iterdir()
+        if path.is_file() and path.name != "README.md"
+        and re.fullmatch(r"(?:README|CHANGELOG)(?:[._-].*)?", path.name, re.IGNORECASE)
+    )
+    if extras:
+        raise SystemExit(
+            "Unexpected root documentation: " + ", ".join(extras)
+            + ". Keep only README.md at the root; use .readme/, app/src/main/assets/doc/, or docs/."
+        )
+
+
 def main():
     args = parse_args()
+    validate_root_documents(ROOT)
     if LANGUAGE_CODE_DEFAULT not in LANGUAGE_CODES:
         raise ValueError(f"Default language code {LANGUAGE_CODE_DEFAULT!r} is not supported")
     languages, changelogs = load_languages()

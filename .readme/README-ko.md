@@ -422,7 +422,7 @@ r8-compiler-api-0.2.0.aar
 app/src/main/assets/doc/CHANGELOG-*.md
 ```
 
-`.python/generate_markdown.py`가 JSON 소스로부터 10개 언어 전체의 README와 CHANGELOG (저장소 루트의 README.md와 CHANGELOG.md 포함)를 생성합니다; 문서를 수정할 때는 생성된 Markdown이 아니라 JSON 소스를 편집하세요.
+`.python/generate_markdown.py`는 JSON 원본에서 10개 언어를 생성합니다. README는 `.readme/`, 변경 기록은 `app/src/main/assets/doc/`에 저장하며 루트에는 중국어 간체 `README.md`만 둡니다. JSON 원본을 편집한 뒤 Markdown을 다시 생성하세요.
 
 생성된 모든 Markdown이 소스와 일치하는지 작업 트리를 수정하지 않고 확인하려면 다음을 실행하세요:
 

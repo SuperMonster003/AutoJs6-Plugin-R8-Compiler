@@ -422,7 +422,7 @@ r8-compiler-api-0.2.0.aar
 app/src/main/assets/doc/CHANGELOG-*.md
 ```
 
-يولّد `.python/generate_markdown.py` ملفات README و CHANGELOG بجميع اللغات العشر (بما فيها README.md و CHANGELOG.md في جذر المستودع) من مصادر JSON؛ لتعديل الوثائق, حرّر مصادر JSON لا ملفات Markdown المولّدة.
+يولد `.python/generate_markdown.py` الوثائق بعشر لغات من JSON: ملفات README في `.readme/` وسجلات التغييرات في `app/src/main/assets/doc/`, ويبقى `README.md` بالصينية المبسطة وحده في الجذر. عدل مصادر JSON ثم أعد توليد Markdown.
 
 للتحقق من أن كل ملفات Markdown المولّدة تطابق مصادرها دون تعديل مساحة العمل، شغّل:
 

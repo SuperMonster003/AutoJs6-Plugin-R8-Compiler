@@ -422,7 +422,7 @@ r8-compiler-api-0.2.0.aar
 app/src/main/assets/doc/CHANGELOG-*.md
 ```
 
-`.python/generate_markdown.py` генерирует README и CHANGELOG на всех 10 языках (включая README.md и CHANGELOG.md в корне репозитория) из JSON-источников; чтобы изменить документацию, редактируйте JSON-источники, а не сгенерированный Markdown.
+`.python/generate_markdown.py` создает документы на 10 языках из JSON: README в `.readme/`, журналы в `app/src/main/assets/doc/` и только упрощенный китайский `README.md` в корне. Изменяйте JSON-источники и заново создавайте Markdown.
 
 Чтобы без изменения рабочего дерева проверить соответствие всех сгенерированных Markdown исходникам, выполните:
 

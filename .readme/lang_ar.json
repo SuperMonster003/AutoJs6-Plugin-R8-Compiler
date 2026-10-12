@@ -97,7 +97,7 @@
   "h3_license": "الترخيص",
   "p_license": "الكود المصدري للمشروع مرخّص بموجب MPL-2.0. يبقى R8 وسائر مكونات الأطراف الثالثة خاضعة لتراخيصها الخاصة.",
   "h3_resource_layout": "تخطيط الموارد",
-  "p_resource_layout": "يولّد `.python/generate_markdown.py` ملفات README و CHANGELOG بجميع اللغات العشر (بما فيها README.md و CHANGELOG.md في جذر المستودع) من مصادر JSON؛ لتعديل الوثائق, حرّر مصادر JSON لا ملفات Markdown المولّدة",
+  "p_resource_layout": "يولد `.python/generate_markdown.py` الوثائق بعشر لغات من JSON: ملفات README في `.readme/` وسجلات التغييرات في `app/src/main/assets/doc/`, ويبقى `README.md` بالصينية المبسطة وحده في الجذر. عدل مصادر JSON ثم أعد توليد Markdown",
   "text_generated_docs_check": "للتحقق من أن كل ملفات Markdown المولّدة تطابق مصادرها دون تعديل مساحة العمل، شغّل",
   "h3_links": "الروابط",
   "text_link_autojs6_docs": "توثيق AutoJs6",
