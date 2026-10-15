@@ -9,7 +9,7 @@
     <string name="app_settings_follow_system">Следовать системе</string>
     <string name="app_settings_language">Язык</string>
     <string name="app_settings_theme_color">Цвет темы</string>
-    <string name="app_settings_updates">Updates</string>
+    <string name="app_settings_updates">Обновления</string>
     <string name="app_summary">Провайдер компилятора R8 с полным release-профилем для AutoJs6</string>
     <string name="changelog_load_error">Не удалось загрузить встроенный журнал изменений.</string>
     <string name="changelog_title">Журнал изменений</string>

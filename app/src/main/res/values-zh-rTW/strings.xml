@@ -9,7 +9,7 @@
     <string name="app_settings_follow_system">跟隨系統</string>
     <string name="app_settings_language">語言</string>
     <string name="app_settings_theme_color">主題色</string>
-    <string name="app_settings_updates">Updates</string>
+    <string name="app_settings_updates">更新</string>
     <string name="app_summary">為 AutoJs6 提供完整 release 設定的 R8 編譯服務</string>
     <string name="changelog_load_error">無法讀取內建更新記錄.</string>
     <string name="changelog_title">更新記錄</string>

@@ -9,7 +9,7 @@
     <string name="app_settings_follow_system">システムに従う</string>
     <string name="app_settings_language">言語</string>
     <string name="app_settings_theme_color">テーマ色</string>
-    <string name="app_settings_updates">Updates</string>
+    <string name="app_settings_updates">更新</string>
     <string name="app_summary">AutoJs6 用フル release R8 コンパイラ provider</string>
     <string name="changelog_load_error">同梱の変更履歴を読み込めませんでした.</string>
     <string name="changelog_title">変更履歴</string>

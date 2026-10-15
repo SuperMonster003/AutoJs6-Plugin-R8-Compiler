@@ -9,7 +9,7 @@
     <string name="app_settings_follow_system">اتباع النظام</string>
     <string name="app_settings_language">اللغة</string>
     <string name="app_settings_theme_color">لون السمة</string>
-    <string name="app_settings_updates">Updates</string>
+    <string name="app_settings_updates">التحديثات</string>
     <string name="app_summary">موفّر مترجم R8 بإعداد release كامل لتطبيق AutoJs6</string>
     <string name="changelog_load_error">تعذر تحميل سجل التغييرات المضمّن.</string>
     <string name="changelog_title">سجل التغييرات</string>

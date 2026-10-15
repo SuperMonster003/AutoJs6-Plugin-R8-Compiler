@@ -9,7 +9,7 @@
     <string name="app_settings_follow_system">Seguir el sistema</string>
     <string name="app_settings_language">Idioma</string>
     <string name="app_settings_theme_color">Color del tema</string>
-    <string name="app_settings_updates">Updates</string>
+    <string name="app_settings_updates">Actualizaciones</string>
     <string name="app_summary">Proveedor del compilador R8 con perfil release completo para AutoJs6</string>
     <string name="changelog_load_error">No se pudo cargar el registro de cambios incluido.</string>
     <string name="changelog_title">Registro de cambios</string>
