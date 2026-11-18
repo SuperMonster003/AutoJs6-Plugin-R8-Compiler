@@ -104,5 +104,56 @@
   "text_link_upstream": "Projet R8",
   "text_link_dex_plugin": "Plugin DEX Compiler (D8)",
   "text_link_release_page": "Page de release privée (accès requis)",
-  "p_launcher_modes": "R8 Compiler fonctionne comme plugin AutoJs6 sans entrée dans le lanceur. Sélectionnez et activez le compilateur dans AutoJs6. Le service de compilation et les données existantes sont conservés."
+  "p_launcher_modes": "R8 Compiler fonctionne comme plugin AutoJs6 sans entrée dans le lanceur. Sélectionnez et activez le compilateur dans AutoJs6. Le service de compilation et les données existantes sont conservés.",
+  "instruction_p_what": "R8 Compiler compile les fichiers JAR pour `runtime.loadJarWithR8()` dans AutoJs6: il utilise {{ compiler_dependency }} dans un processus séparé pour transformer un JAR en DEX avec la configuration release complète (suppression du code inutilisé, optimisation et obfuscation). Il n'a pas d'écran et ne sert que cette méthode; `runtime.loadJar()` ne passe pas par ce plugin.",
+  "instruction_h3_start": "Prise en main",
+  "instruction_start_steps": [
+    "Vérifiez que ce plugin est activé dans le Centre des plugins d'AutoJs6.",
+    "Ouvrez \"Les options du développeur\" dans AutoJs6: elles se trouvent dans la catégorie \"Développeur\" de la page des réglages, ou appuyez longuement sur l'icône de l'application dans la page \"A propos de l'application et du développeur\".",
+    "Touchez \"Provider R8 full-release explicite\", choisissez l'entrée de ce plugin (qui commence par `io.github.supermonster003.autojs6.plugin.r8compiler`) et confirmez.",
+    "Préparez le JAR et un fichier de règles keep, puis appelez `runtime.loadJarWithR8()` dans un script; voir l'exemple ci-dessous."
+  ],
+  "instruction_h3_features": "Fonctionnalités principales",
+  "instruction_features": [
+    "**Compilation release complète**: supprime le code inutilisé, optimise le bytecode et obfusque les noms; le résultat est plus petit et plus difficile à rétroconcevoir.",
+    "**Aucun repli silencieux**: une compilation qui échoue signale une erreur au lieu de passer à une simple compilation D8; dès que le chargement réussit, le résultat est passé par le traitement R8 complet.",
+    "**Export des rapports**: les rapports mapping, seeds, usage et autres peuvent être exportés dans un répertoire, pour restaurer plus tard les piles d'appels obfusquées.",
+    "**Processus séparé**: la compilation s'exécute dans le processus de ce plugin; les erreurs n'affectent pas AutoJs6.",
+    "**Cache des résultats**: les résultats sont mis en cache après vérification par AutoJs6, et recharger la même entrée évite une nouvelle compilation."
+  ],
+  "instruction_h3_script": "Utilisation dans les scripts",
+  "instruction_p_script": "Les règles keep sont obligatoires et indiquent à R8 quelles classes et quels membres gardent leur nom. Après le chargement, importez les classes conservées par leur nom:",
+  "instruction_p_script_rules": "Les règles keep utilisent la syntaxe ProGuard; par exemple, cette règle conserve toutes les classes publiques et tous les membres publics du package `example`:",
+  "instruction_script_notes": [
+    "Pour exporter les rapports, passez en dernier argument un répertoire qui n'existe pas encore, par exemple `runtime.loadJarWithR8(jar, rules, \"./r8-report\")`; le répertoire contient ensuite `mapping.txt`, `seeds.txt`, `usage.txt` et `retrace-metadata.bin`.",
+    "Quand le JAR fait référence à des classes qu'il ne contient pas (par exemple les stubs de certaines API), passez un tableau de classpath de compilation en troisième argument; ces JAR ne servent qu'à la compilation et ne sont pas chargés.",
+    "Les fichiers de règles doivent être du texte UTF-8; les règles contenant `-include`, des entrées ou sorties de fichiers ou des options d'impression (comme `-printmapping`) sont refusées.",
+    "Une seule compilation s'exécute à la fois, et une compilation dure au plus 120 secondes par défaut."
+  ],
+  "instruction_h3_requirements": "Prérequis",
+  "instruction_requirements": [
+    "Android 7.0 ou version ultérieure et AutoJs6 6.8.0 ou version ultérieure.",
+    "AutoJs6 et ce plugin doivent être signés avec la même signature; sinon, ce plugin n'apparaît pas dans la liste de sélection.",
+    "Ce plugin n'a besoin d'aucune autorisation réseau ni de stockage."
+  ],
+  "instruction_h3_faq": "Questions fréquentes",
+  "instruction_faq": [
+    {
+      "q": "L'appel de `runtime.loadJarWithR8()` échoue immédiatement",
+      "a": "Ce plugin est inactif par défaut: sélectionnez-le d'abord sous \"Provider R8 full-release explicite\" dans les options du développeur. Une fois sélectionné, le message de l'exception indique si l'échec vient des règles, de la compilation ou de la vérification."
+    },
+    {
+      "q": "Des classes ou des méthodes sont introuvables après le chargement",
+      "a": "Les classes et membres qu'aucune règle keep ne conserve sont supprimés ou renommés. Conservez dans les règles les classes et membres utilisés par le script, puis rechargez."
+    },
+    {
+      "q": "Désactiver ce plugin",
+      "a": "Sous \"Provider R8 full-release explicite\", choisissez \"Désactivé (runtime.loadJarWithR8 échoue sans repli)\" et confirmez. Ensuite `runtime.loadJarWithR8()` échoue immédiatement, sans effet sur les autres scripts."
+    },
+    {
+      "q": "Revenir à une compilation simple en cas d'échec",
+      "a": "Ce plugin ne se replie jamais de lui-même. Si nécessaire, interceptez l'exception dans le script, puis appelez `runtime.loadJar()`."
+    }
+  ],
+  "instruction_p_more": "Toutes les surcharges sont décrites dans [Documentation d'AutoJs6 > Runtime]({{ docs_autojs6_url }}/#/runtime), l'écriture des règles dans le [guide pratique des règles keep]({{ repo_url }}/blob/master/docs/keep-rules-guide.md); pour plus d'informations, voir la [page du projet]({{ repo_url }})."
 }

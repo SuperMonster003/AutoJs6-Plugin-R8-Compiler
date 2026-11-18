@@ -104,5 +104,56 @@
   "text_link_upstream": "R8 專案",
   "text_link_dex_plugin": "DEX Compiler 外掛 (D8)",
   "text_link_release_page": "私有發布頁 (需要存取權限)",
-  "p_launcher_modes": "R8 Compiler 作為 AutoJs6 外掛執行, 不再提供啟動器入口. 請在 AutoJs6 中選擇並啟用編譯器, 編譯服務與現有應用程式資料繼續保留."
+  "p_launcher_modes": "R8 Compiler 作為 AutoJs6 外掛執行, 不再提供啟動器入口. 請在 AutoJs6 中選擇並啟用編譯器, 編譯服務與現有應用程式資料繼續保留.",
+  "instruction_p_what": "R8 Compiler 為 AutoJs6 的 `runtime.loadJarWithR8()` 編譯 JAR: 在獨立行程中使用 {{ compiler_dependency }}, 以完整的 release 設定 (移除未使用的程式碼, 最佳化與混淆) 把 JAR 編譯為 DEX. 本外掛沒有介面, 只服務這一個方法; `runtime.loadJar()` 不經過本外掛.",
+  "instruction_h3_start": "開始使用",
+  "instruction_start_steps": [
+    "確認 AutoJs6 外掛中心裡本外掛已啟用.",
+    "在 AutoJs6 中開啟 \"開發者選項\": 位於設定頁的 \"開發者\" 分類, 也可以長按 \"關於應用與開發者\" 頁面的應用程式圖示進入.",
+    "點按 \"明確 full-release R8 provider\", 選擇本外掛對應的一項 (以 `io.github.supermonster003.autojs6.plugin.r8compiler` 開頭) 並確認.",
+    "準備好 JAR 與 keep 規則檔案, 在指令碼中呼叫 `runtime.loadJarWithR8()`, 範例見下文."
+  ],
+  "instruction_h3_features": "主要功能",
+  "instruction_features": [
+    "**完整 release 編譯**: 移除未使用的程式碼, 最佳化位元組碼並混淆名稱, 產物更小, 也更難逆向.",
+    "**不會靜默退回**: 編譯失敗時直接報錯, 不會改用一般的 D8 編譯; 只要載入成功, 產物就一定經過完整的 R8 處理.",
+    "**報告匯出**: 可以把 mapping, seeds, usage 等報告匯出到指定目錄, 用於日後還原混淆後的例外堆疊.",
+    "**獨立行程**: 編譯在本外掛自己的行程中執行, 出錯不影響 AutoJs6.",
+    "**結果快取**: 編譯結果經 AutoJs6 驗證後快取, 再次載入相同的輸入時不再編譯."
+  ],
+  "instruction_h3_script": "在指令碼中使用",
+  "instruction_p_script": "呼叫時必須提供 keep 規則, 指明哪些類別與成員保留原名. 載入後即可按原名匯入被保留的類別:",
+  "instruction_p_script_rules": "keep 規則使用 ProGuard 語法, 例如保留 `example` 套件中所有公開類別與公開成員:",
+  "instruction_script_notes": [
+    "需要匯出報告時, 在最後一個參數傳入一個尚不存在的目錄, 例如 `runtime.loadJarWithR8(jar, rules, \"./r8-report\")`; 完成後該目錄中有 `mapping.txt`, `seeds.txt`, `usage.txt` 與 `retrace-metadata.bin`.",
+    "JAR 引用了不在其中的類別 (例如某些 API 的虛設常式) 時, 用第三個參數傳入編譯期 classpath 陣列; 這些 JAR 只用於編譯, 不會被載入.",
+    "規則檔案須為 UTF-8 文字; 含 `-include`, 檔案輸入輸出或列印類指令 (例如 `-printmapping`) 的規則會被拒絕.",
+    "同一時間只進行一個編譯, 單次編譯預設最長 120 秒."
+  ],
+  "instruction_h3_requirements": "執行需求",
+  "instruction_requirements": [
+    "Android 7.0 或更高版本, AutoJs6 6.8.0 或更高版本.",
+    "AutoJs6 與本外掛須使用相同的簽章; 簽章不同時, 選擇清單中不會出現本外掛.",
+    "本外掛不需要網路與儲存權限."
+  ],
+  "instruction_h3_faq": "常見問題",
+  "instruction_faq": [
+    {
+      "q": "呼叫 `runtime.loadJarWithR8()` 直接失敗",
+      "a": "本外掛預設不生效, 需要先在開發者選項的 \"明確 full-release R8 provider\" 中選擇本外掛. 已選擇時, 例外訊息會說明是規則, 編譯還是驗證出了問題."
+    },
+    {
+      "q": "載入後找不到類別或方法",
+      "a": "沒有被 keep 規則保留的類別與成員會被移除或改名. 請在規則中保留指令碼要使用的類別與成員, 然後重新載入."
+    },
+    {
+      "q": "停用本外掛的方法",
+      "a": "在 \"明確 full-release R8 provider\" 中選擇 \"關閉 (runtime.loadJarWithR8 將直接失敗)\" 並確認. 此後 `runtime.loadJarWithR8()` 直接失敗, 其他指令碼不受影響."
+    },
+    {
+      "q": "編譯失敗時改用一般編譯",
+      "a": "本外掛不會自動退回. 需要時在指令碼中捕捉例外, 再呼叫 `runtime.loadJar()`."
+    }
+  ],
+  "instruction_p_more": "各個多載的完整說明見 [AutoJs6 文件 > 執行階段 (Runtime)]({{ docs_autojs6_url }}/#/runtime), 規則寫法見 [keep 規則實用指南]({{ repo_url }}/blob/master/docs/keep-rules-guide.md), 其他資訊見 [專案首頁]({{ repo_url }})."
 }
