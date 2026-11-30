@@ -349,6 +349,12 @@ Development proceeds through verifiable gates: G1 contract freeze, G2 provider i
 
 ******
 
+# v0.3.1-provider-dev
+
+###### 2026/12/01
+
+* `Fix` When the plugin appearance differs from the system (for example a light system with the plugin following a dark AutoJs6), a cold start first showed the system's night mode and language and then jumped to the plugin's. The plugin now remembers the last AutoJs6 language, night mode and theme color, so the first screen of a cold start already uses them; on Android 12 and later it also tells the system its appearance, so from the second start after installation the splash screen uses it right away too (on Android 11 and earlier the splash screen still follows the system)
+
 # v0.3.0
 
 ###### 2026/10/04
@@ -362,13 +368,6 @@ Development proceeds through verifiable gates: G1 contract freeze, G2 provider i
 * `Improvement` R8 Compiler runs as an AutoJs6 plugin without a launcher entry. Select and activate the compiler in AutoJs6; the compilation service and existing app data are retained.
 * `Improvement` Consistent visual sizing for Plugin Center icons, with transparent backgrounds and neutral black, white or grayscale artwork
 * `Improvement` Android App info icons share Icon Studio artwork and light/dark backgrounds while preserving transparent Plugin Center artwork and existing launcher choices
-
-# v0.2.2
-
-###### 2026/09/19
-
-* `Fix` SDK XML v4 parsing warnings with AGP 9.1 and APK native alignment checks incorrectly triggered by JVM unit-test assembly tasks, using shared build plugins 1.8.3
-* `Improvement` Raise compileSdk and targetSdk to 37 (Android 17); the plugin's behavior does not depend on the new target
 
 ##### More releases
 

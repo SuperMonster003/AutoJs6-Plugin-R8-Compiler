@@ -1,6 +1,8 @@
 package io.github.supermonster003.autojs6.plugin.r8compiler
 
+import android.content.ComponentCallbacks
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
@@ -19,8 +21,22 @@ abstract class AppearanceActivity : AppCompatActivity() {
 
     override fun onUserInteraction() { userInteracted=true; super.onUserInteraction() }
     protected open val recreateForHostChanges = true
+    private val processConfiguration = object : ComponentCallbacks {
+        /**
+         * The process can get its new night mode after a screen was recreated for it, with no further
+         * callback to the screen.
+         */
+        override fun onConfigurationChanged(newConfig: Configuration) {
+            val resumed = lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+            if (resumed && !hasUnconfirmedDialog && appearanceChanged()) recreate()
+        }
+
+        @Deprecated("Deprecated in Java")
+        override fun onLowMemory() = Unit
+    }
 
     override fun attachBaseContext(newBase: Context) {
+        ApplicationNightModeSync.sync(newBase)
         resolvedAppearance = AppearanceSource.resolve(newBase)
         delegate.localNightMode = if (resolvedAppearance.night) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
         super.attachBaseContext(resolvedAppearance.wrap(newBase))
@@ -45,17 +61,35 @@ abstract class AppearanceActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         userInteracted=false
+        applicationContext.registerComponentCallbacks(processConfiguration)
         if (!recreateForHostChanges) return
         val expected = ++generation
         AppearanceSource.worker.execute {
-            val snapshot = AppearanceSource.readHost(applicationContext)
+            val snapshot = AppearanceSource.reader(applicationContext)
             runOnUiThread {
                 if (expected != generation || isFinishing || isDestroyed) return@runOnUiThread
-                AppearanceSource.host = snapshot
-                if (!userInteracted && !hasUnconfirmedDialog && AppearanceSource.resolve(applicationContext, snapshot) != resolvedAppearance) recreate()
+                AppearanceSource.accept(applicationContext, snapshot)
+                if (!userInteracted && !hasUnconfirmedDialog && appearanceChanged()) recreate()
             }
         }
     }
 
-    override fun onStop() { generation++; super.onStop() }
+    override fun onStop() {
+        applicationContext.unregisterComponentCallbacks(processConfiguration)
+        generation++
+        super.onStop()
+    }
+
+    /**
+     * A process started under a recorded night mode sees that mode as the system's, so AutoJs6
+     * beginning to follow the system looks like no change until the new mode is recorded.
+     */
+    private fun appearanceChanged() =
+        AppearanceSource.resolve(applicationContext) != resolvedAppearance || ApplicationNightModeSync.pending(this)
+
+    /** A changed appearance reaches the system before the relaunch, so both land together. */
+    override fun recreate() {
+        ApplicationNightModeSync.sync(this)
+        super.recreate()
+    }
 }
