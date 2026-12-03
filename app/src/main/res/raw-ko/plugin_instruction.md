@@ -66,4 +66,4 @@ keep 규칙으로 유지하지 않은 클래스와 멤버는 제거되거나 이
 
 이 플러그인은 스스로 다른 컴파일로 바꾸지 않습니다. 필요하면 스크립트에서 예외를 잡은 뒤 `runtime.loadJar()`를 호출하세요.
 
-모든 오버로드는 [AutoJs6 문서 > Runtime](https://docs.autojs6.com/#/runtime)에서, 규칙 작성법은 [실용 keep 규칙 가이드](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide.md)에서, 그 밖의 정보는 [프로젝트 페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler)에서 확인하세요.
+모든 오버로드는 [AutoJs6 문서 > Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/runtime)에서, 규칙 작성법은 [실용 keep 규칙 가이드](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide.md)에서, 그 밖의 정보는 [프로젝트 페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler)에서 확인하세요.

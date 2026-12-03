@@ -66,4 +66,4 @@ console.log(EntryPoint.run());
 
 لا ترجع هذه الإضافة إلى ترجمة أخرى من تلقاء نفسها. وعند الحاجة التقط الاستثناء في السكربت ثم استدع `runtime.loadJar()`.
 
-جميع الصيغ المحمّلة في [وثائق AutoJs6 > Runtime](https://docs.autojs6.com/#/runtime), وكتابة القواعد في [دليل قواعد keep العملي](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide.md), ومعلومات أخرى في [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler).
+جميع الصيغ المحمّلة في [وثائق AutoJs6 > Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/runtime), وكتابة القواعد في [دليل قواعد keep العملي](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide.md), ومعلومات أخرى في [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler).

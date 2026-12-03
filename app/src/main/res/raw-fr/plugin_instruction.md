@@ -66,4 +66,4 @@ Sous "Provider R8 full-release explicite", choisissez "Désactivé (runtime.load
 
 Ce plugin ne se replie jamais de lui-même. Si nécessaire, interceptez l'exception dans le script, puis appelez `runtime.loadJar()`.
 
-Toutes les surcharges sont décrites dans [Documentation d'AutoJs6 > Runtime](https://docs.autojs6.com/#/runtime), l'écriture des règles dans le [guide pratique des règles keep](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide.md); pour plus d'informations, voir la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler).
+Toutes les surcharges sont décrites dans [Documentation d'AutoJs6 > Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/runtime), l'écriture des règles dans le [guide pratique des règles keep](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide.md); pour plus d'informations, voir la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler).

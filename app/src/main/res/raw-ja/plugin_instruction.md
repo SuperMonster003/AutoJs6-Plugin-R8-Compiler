@@ -66,4 +66,4 @@ keep ルールで残していないクラスとメンバーは削除されるか
 
 本プラグインが自動で切り替えることはありません. 必要なときはスクリプトで例外を捕まえ, `runtime.loadJar()` を呼び出してください.
 
-すべてのオーバーロードは [AutoJs6 ドキュメント > Runtime](https://docs.autojs6.com/#/runtime) を, ルールの書き方は [実践 keep ルールガイド](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide.md) を, その他の情報は [プロジェクトページ](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler) を参照してください.
+すべてのオーバーロードは [AutoJs6 ドキュメント > Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/runtime) を, ルールの書き方は [実践 keep ルールガイド](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide.md) を, その他の情報は [プロジェクトページ](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler) を参照してください.

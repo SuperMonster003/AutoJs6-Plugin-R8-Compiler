@@ -66,4 +66,4 @@ En "Provider R8 full-release explícito", elija "Desactivado (runtime.loadJarWit
 
 Este plugin nunca recurre a otra compilación por sí solo. Si lo necesita, capture la excepción en el script y luego llame a `runtime.loadJar()`.
 
-Todas las sobrecargas están en [Documentación de AutoJs6 > Runtime](https://docs.autojs6.com/#/runtime), la escritura de reglas en la [guía práctica de reglas keep](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide.md); más información en la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler).
+Todas las sobrecargas están en [Documentación de AutoJs6 > Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/runtime), la escritura de reglas en la [guía práctica de reglas keep](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide.md); más información en la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler).

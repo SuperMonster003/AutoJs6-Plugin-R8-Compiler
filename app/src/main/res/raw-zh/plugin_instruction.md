@@ -66,4 +66,4 @@ keep 规则使用 ProGuard 语法, 例如保留 `example` 包中所有公开类�
 
 本插件不会自动回退. 需要时在脚本中捕获异常, 再调用 `runtime.loadJar()`.
 
-各个重载的完整说明见 [AutoJs6 文档 > 运行时 (Runtime)](https://docs.autojs6.com/#/runtime), 规则写法见 [keep 规则实用指南](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide-zh-Hans.md), 其他信息见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler).
+各个重载的完整说明见 [AutoJs6 文档 > 运行时 (Runtime)](https://supermonster003.github.io/AutoJs6-Documentation/#/runtime), 规则写法见 [keep 规则实用指南](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide-zh-Hans.md), 其他信息见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler).

@@ -435,7 +435,7 @@ python .python/generate_markdown.py --check
 
 ******
 
-- توثيق AutoJs6: https://docs.autojs6.com
+- توثيق AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
 - مشروع R8: https://r8.googlesource.com/r8
 - ملحق DEX Compiler (D8): https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler
 - صفحة الإصدار الخاص (يتطلب صلاحية وصول): https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/releases/tag/v0.1.0-provider-dev-private.1

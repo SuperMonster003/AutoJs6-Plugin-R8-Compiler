@@ -66,4 +66,4 @@ console.log(EntryPoint.run());
 
 Плагин никогда не переходит на другую компиляцию сам. При необходимости перехватите исключение в скрипте и затем вызовите `runtime.loadJar()`.
 
-Все перегрузки описаны в [документации AutoJs6 > Runtime](https://docs.autojs6.com/#/runtime), правила записи в [практическом руководстве по правилам keep](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide.md), другие сведения есть на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler).
+Все перегрузки описаны в [документации AutoJs6 > Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/runtime), правила записи в [практическом руководстве по правилам keep](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide.md), другие сведения есть на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler).

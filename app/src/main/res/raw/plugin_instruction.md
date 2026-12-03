@@ -66,4 +66,4 @@ Under "Explicit full-release R8 provider", choose "Disabled (runtime.loadJarWith
 
 This plugin never falls back on its own. When you need it, catch the exception in the script and then call `runtime.loadJar()`.
 
-See [AutoJs6 documentation > Runtime](https://docs.autojs6.com/#/runtime) for every overload, the [practical keep-rule guide](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide.md) for writing rules, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler) for more information.
+See [AutoJs6 documentation > Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/runtime) for every overload, the [practical keep-rule guide](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/keep-rules-guide.md) for writing rules, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler) for more information.
