@@ -1,5 +1,7 @@
 # AutoJs6-Plugin-R8-Compiler 开发路线图
 
+> 本项目已于 2026-12 停止维护, 以下未勾选的条目没有实施.
+
 更新日期: 2026-08-27
 
 本路线图按 "阶段 (Gate)" 推进: 每个条目都应当可勾选, 可落地, 并给出可核验的完成定义.
@@ -84,9 +86,10 @@ G1 的不可变报告为 `CONTRACT_AAR_ONLY` (隐私规范化后对应提交 `2c
 - [ ] 公开前复审: 重新审计完整 Git 对象库, 默认分支, 全部标签, Release 资产, Actions 历史/日志, 跟踪路径与密钥/隐私扫描结果; 复审报告存入 `docs/` 并绑定被审计的提交与资产哈希.
   - 基线只读审计已完成并记录于 `docs/public-readiness-audit-v1.md` (2026-08-27): 未发现可行动 secret/隐私泄露, 但本地领先远端 2 个提交且 Release `prerelease` 元数据与冻结声明漂移, 因此 `readyForVisibilityChange=false`; G10 完成并形成最终远端候选后必须全量重跑, 本项暂不勾选.
 - [ ] 仓库可见性 Private 到 Public 切换, 切换后独立验证 API 返回的可见性状态, 并同步更新 `docs/identity-reservation.json` 中 `publication` 与 `claims` 字段.
+  - 2026-12-03: 仓库已是公开状态 (GitHub API `visibility` 为 `PUBLIC`); `docs/identity-reservation.json` 没有同步, 本项保持未勾选.
 - [ ] 发布首个公开版本 (非 prerelease): 包含签名 APK, 两个契约 AAR, 发布清单与 SHA256SUMS; 发布后从公网独立重新下载并校验全部资产字节与哈希.
 - [ ] 确认包含 `runtime.loadJarWithR8()` 集成的 AutoJs6 公开版本可用, 并在 README (`paired_host_build`) 中记录经验证的最低宿主 build.
-- [ ] README 头部追加 GitHub 徽章 (Release / Issues / License), 并在 AutoJs6-Official-Plugins-Index 注册本插件条目.
+- [x] README 头部追加 GitHub 徽章 (Release / Issues / License), 并在 AutoJs6-Official-Plugins-Index 注册本插件条目. (2026-12-03 补记: 徽章在 `.readme/template_readme.md` 头部; 官方索引 `official-repositories.json` 已收录 `AutoJs6-Plugin-R8-Compiler`, 当前登记版本 0.3.0-provider-dev, versionCode 51.)
 
 ## G10: Retrace 能力开放
 
@@ -114,6 +117,8 @@ G1 的不可变报告为 `CONTRACT_AAR_ONLY` (隐私规范化后对应提交 `2c
 - [x] 应用内说明: 新增只读启动器界面, 展示插件/R8 版本、服务组件可用状态与内置本地化更新日志; 完成英语、简繁中文、法语、西班牙语、日语、韩语、俄语与阿拉伯语共 10 种界面语言, 且明确 provider 仍须在 AutoJs6 开发者选项中启用. (2026-08-27)
 
 ## G12: 引擎升级与兼容性维护
+
+> 本项目已于 2026-12 停止维护, 以下内容没有实施.
 
 目标: 在不破坏已冻结契约与缓存语义的前提下, 持续跟进编译器与 Android 平台演进.
 

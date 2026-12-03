@@ -1,7 +1,7 @@
 {
   "repo_url": "https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler",
   "repo_slug": "SuperMonster003/AutoJs6-Plugin-R8-Compiler",
-  "release_url": "https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/releases/tag/v0.1.0-provider-dev-private.1",
+  "release_url": "https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/releases",
   "dex_plugin_repo_url": "https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler",
   "docs_autojs6_url": "https://supermonster003.github.io/AutoJs6-Documentation",
   "upstream_url": "https://r8.googlesource.com/r8",

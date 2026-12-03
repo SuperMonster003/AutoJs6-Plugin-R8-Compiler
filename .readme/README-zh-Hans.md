@@ -10,7 +10,7 @@
 
   <p>AutoJs6 独立 R8 编译插件. 在隔离进程中以完整 release 配置 (shrink + optimize + obfuscate) 将脚本 JAR 编译为 DEX</p>
 
-  <p><sub>当前阶段: 私有预发布 (源码与安装包尚未公开)</sub></p>
+  <p><sub>源码与安装包已在 GitHub 公开发布</sub></p>
 </div>
 
 ******
@@ -108,7 +108,7 @@ AutoJs6 生态中存在两个独立的编译插件, 二者互补而不重叠, �
 
 - 包含 `runtime.loadJarWithR8()` 集成的 AutoJs6 (代表性验证版本为 AutoJs6 6.8.0 (build 5276)); 旧版宿主没有该入口与对应的开发者选项条目.
 - 宿主与插件必须来自同一可信来源且签名一致; 签名不一致时插件无法被选中, 请改用成对发布的安装包或成对自行构建.
-- 本插件当前处于私有预发布阶段, 安装包来自私有 GitHub prerelease 或本地构建, 请与配对宿主一同获取.
+- 安装包可从本仓库的 GitHub Releases 页面获取, 也可以自行构建.
 - 自行构建时保持下方固定的包名与服务组件不变.
 
 相关标识如下:
@@ -181,7 +181,7 @@ runtime.loadJarWithR8(program, keepRuleFiles, classpathJars, consumerRuleFiles, 
 
 - classpath JAR 只在编译期用于解析引用, 不会进入输出, 也不会被自动加载; 声明顺序有意义并参与缓存标识.
 - keep 与 consumer 规则均为严格 UTF-8 文本; 含文件系统访问, include, 输入/输出重定向, 字典等危险指令的规则会被直接拒绝 (fail-closed).
-- mapping 等产物目前由宿主验证后存入私有缓存, 暂无脚本可直接读取的导出入口 (见 ROADMAP).
+- mapping 等产物由宿主验证后存入私有缓存; 在参数最后加一个导出目录 (例如 `runtime.loadJarWithR8(program, keepRuleFiles, exportDir)`), mapping, seeds, usage 与 retrace 元数据会在重新校验哈希后写入该目录, DEX 不导出.
 - 编译不等于安全审查, 只加载你信任的 JAR.
 
 #### keep 规则入门
@@ -244,7 +244,7 @@ adb -s <serial> logcat -d -v threadtime AndroidClassLoader:D AndroidRuntime:E *:
 
 **问: 混淆后的异常堆栈如何还原?**
 
-答: 每次编译都会产出 mapping 与 retrace 元数据并被宿主缓存; 当前版本尚未提供从脚本或界面直接取用 mapping 的入口, retrace RPC 也在路线图中. 自行构建产物时, 可用 R8 retrace 工具配合你保存的 mapping 还原堆栈.
+答: 每次编译都会产出 mapping 与 retrace 元数据并被宿主缓存. 给 `runtime.loadJarWithR8()` 加一个导出目录参数即可取得这两个文件, 再用 `runtime.retraceR8Stack(堆栈文本, mapping 路径, retrace 元数据路径)` 还原堆栈; 也可以用 R8 retrace 工具配合导出的 mapping 在电脑上还原.
 
 **问: 插件会联网或读取我的文件吗?**
 
@@ -266,10 +266,9 @@ R8 Compiler 作为 AutoJs6 插件运行, 不再提供启动器入口. 请在 Aut
 - 没有 D8 模式, 没有 debug 编译, 也没有可单独关闭的 shrink/optimize/obfuscate 开关: 编译配置固定为 FULL_RELEASE.
 - 不从 JAR 内部读取规则 (如 META-INF 中的 proguard 文件); keep 与 consumer 规则必须显式随请求提供.
 - 拒绝含文件系统访问, include, 输入/输出重定向, mapping 导入, print, 字典与全局 profile 控制指令的规则 (协议 1.0 之外, fail-closed).
-- 不提供 retrace RPC; retrace 元数据仅作映射溯源, mapping 暂无脚本导出入口 (两者均见 ROADMAP).
+- 导出目录只接收 mapping, seeds, usage 与 retrace 元数据, 不导出 DEX; `runtime.retraceR8Stack()` 只接受与 retrace 元数据相符的 mapping, 不相符时拒绝 (fail-closed).
 - 不下载或解析依赖 (没有 Maven/Gradle 集成), 不进行网络编译.
 - 不处理 `.aar`, 已编译的 `.dex` 与 `defineClass()` 动态字节码, 它们始终走 AutoJs6 内置路径.
-- 当前仅私有发布: 源码与安装包位于私有 GitHub 仓库, 公开发布是路线图中的独立事项.
 
 ******
 
@@ -339,7 +338,7 @@ cache domain: autojs6:r8-compiler:v1
 
 ******
 
-开发按可核验的阶段 (Gate) 推进: G1 契约冻结, G2 提供者实现, G3 宿主集成, G4 兼容性语料, G5 本地签名发布, G6 设备验收, G7 ART/JNI/Retrace 闭环与 G8 私有远程发布均已完成, 每个阶段都留有绑定 SHA-256 的可复核证据. 后续计划 (公开发布, retrace 能力开放, 文档与体验, 引擎升级维护) 及各条目的完成定义见:
+开发按可核验的阶段 (Gate) 推进: G1 契约冻结, G2 提供者实现, G3 宿主集成, G4 兼容性语料, G5 本地签名发布, G6 设备验收, G7 ART/JNI/Retrace 闭环, G8 私有远程发布, G10 retrace 能力开放与 G11 文档与体验均已完成, 每个阶段都留有绑定 SHA-256 的可复核证据; G9 公开发布与 G12 引擎升级维护中未勾选的条目没有实施. 各条目的完成定义与证据见:
 
 - [查看可勾选的 ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/ROADMAP.md)
 
@@ -438,7 +437,7 @@ python .python/generate_markdown.py --check
 - AutoJs6 文档: https://supermonster003.github.io/AutoJs6-Documentation
 - R8 项目: https://r8.googlesource.com/r8
 - DEX Compiler 插件 (D8): https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler
-- 私有发布页 (需要访问权限): https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/releases/tag/v0.1.0-provider-dev-private.1
+- 发布页: https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/releases
 
 
 [16 KB page alignment and build verification](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/16kb.md)

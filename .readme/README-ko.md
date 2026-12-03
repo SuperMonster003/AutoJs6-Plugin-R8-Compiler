@@ -10,7 +10,7 @@
 
   <p>AutoJs6용 독립 R8 컴파일러 플러그인. 격리된 프로세스에서 완전한 release 프로필 (shrink + optimize + obfuscate)로 스크립트 JAR를 DEX로 컴파일합니다</p>
 
-  <p><sub>현재 단계: 비공개 프리릴리스 (소스 코드와 설치 파일은 아직 공개되지 않았습니다)</sub></p>
+  <p><sub>소스 코드와 설치 파일은 GitHub에 공개되어 있습니다</sub></p>
 </div>
 
 ******
@@ -108,7 +108,7 @@ AutoJs6 생태계에는 두 개의 독립적인 컴파일러 플러그인이 있
 
 - `runtime.loadJarWithR8()` 통합이 포함된 AutoJs6 (대표 검증 빌드: AutoJs6 6.8.0 (build 5276)); 이전 호스트에는 이 진입점도, 해당 개발자 옵션 항목도 없습니다.
 - 호스트와 플러그인은 같은 신뢰할 수 있는 출처에서 나와야 하며 서명이 같아야 합니다; 서명이 다르면 플러그인을 선택할 수 없습니다 -- 쌍으로 릴리스 (또는 빌드)된 설치 패키지를 사용하세요.
-- 이 플러그인은 현재 비공개 프리릴리스 단계이며, 설치 파일은 비공개 GitHub 프리릴리스나 로컬 빌드에서 얻습니다. 페어 호스트와 함께 받으세요.
+- 설치 파일은 이 저장소의 GitHub Releases 페이지에서 받을 수 있으며, 직접 빌드할 수도 있습니다.
 - 직접 빌드할 때는 아래의 고정 패키지 이름과 서비스 컴포넌트를 변경하지 마세요.
 
 관련 식별자는 다음과 같습니다:
@@ -181,7 +181,7 @@ runtime.loadJarWithR8(program, keepRuleFiles, classpathJars, consumerRuleFiles, 
 
 - classpath JAR는 컴파일 타임 참조 해석에만 쓰이며, 출력에 포함되지도 자동 로드되지도 않습니다. 순서가 의미를 가지며 캐시 정체성의 일부입니다.
 - keep과 consumer 규칙은 엄격한 UTF-8 텍스트여야 합니다; 파일 시스템 접근, include, 입출력 리디렉션, 사전 등 위험한 지시어를 포함한 규칙은 즉시 거부됩니다 (fail-closed).
-- mapping 등 산출물은 현재 호스트가 검증 후 사설 캐시에 저장하며, 스크립트에서 직접 가져올 수 있는 내보내기 진입점은 아직 없습니다 (ROADMAP 참조).
+- mapping 등 산출물은 호스트가 검증 후 사설 캐시에 저장합니다. 인수 끝에 내보내기 디렉터리를 추가하면 (예: `runtime.loadJarWithR8(program, keepRuleFiles, exportDir)`) mapping, seeds, usage, retrace 메타데이터가 해시를 다시 검증한 뒤 그 디렉터리에 기록됩니다. DEX는 내보내지 않습니다.
 - 컴파일은 보안 검토가 아닙니다. 신뢰하는 JAR만 로드하세요.
 
 #### keep 규칙 가이드
@@ -244,7 +244,7 @@ A: 의도된 설계입니다. R8 진입점 호출은 "완전한 release 산출�
 
 **Q: 스택 트레이스는 어떻게 복원하나요?**
 
-A: 모든 컴파일은 mapping과 retrace 메타데이터를 생성하며 호스트가 검증하고 캐시합니다; 현재 버전에는 mapping을 가져올 스크립트/UI 진입점이 아직 없고, retrace RPC는 로드맵에 있습니다. 산출물을 직접 빌드할 때는 보관해 둔 mapping과 R8 retrace 도구로 스택을 복원할 수 있습니다.
+A: 모든 컴파일은 mapping과 retrace 메타데이터를 생성하며 호스트가 검증하고 캐시합니다. `runtime.loadJarWithR8()`에 내보내기 디렉터리를 넘기면 두 파일을 얻을 수 있고, `runtime.retraceR8Stack(스택 텍스트, mapping 경로, retrace 메타데이터 경로)`로 스택을 복원할 수 있습니다. 내보낸 mapping과 R8 retrace 도구로 컴퓨터에서 복원할 수도 있습니다.
 
 **Q: 플러그인이 네트워크에 접근하거나 내 파일을 읽나요?**
 
@@ -266,10 +266,9 @@ R8 Compiler는 AutoJs6 플러그인으로 실행되며 런처 항목을 제공�
 - D8 모드도, debug 컴파일도, shrink/optimize/obfuscate 개별 스위치도 없습니다: 프로필은 FULL_RELEASE로 고정입니다.
 - JAR 내부의 규칙 (예: META-INF 아래 proguard 파일)을 암묵적으로 발견하지 않습니다; keep과 consumer 규칙은 요청과 함께 명시적으로 제공해야 합니다.
 - 파일 시스템 접근, include, 입출력 리디렉션, mapping 가져오기, print, 사전, 전역 profile 제어 지시어를 포함한 규칙은 거부됩니다 (프로토콜 1.0 범위 밖, fail-closed).
-- retrace RPC가 없습니다; retrace 메타데이터는 mapping 출처 정보일 뿐이며, mapping의 스크립트 내보내기도 아직 없습니다 (둘 다 ROADMAP에 있음).
+- 내보내기 디렉터리에는 mapping, seeds, usage, retrace 메타데이터만 기록되며 DEX는 포함되지 않습니다; `runtime.retraceR8Stack()`은 retrace 메타데이터와 일치하는 mapping만 받고, 일치하지 않으면 거부합니다 (fail-closed).
 - 의존성 다운로드나 해석을 하지 않습니다 (Maven/Gradle 통합 없음). 네트워크 컴파일도 없습니다.
 - `.aar`, 미리 컴파일된 `.dex`, `defineClass()` 동적 바이트코드는 처리하지 않습니다; 이들은 항상 AutoJs6의 내장 경로를 사용합니다.
-- 현재는 비공개 배포뿐입니다: 소스 코드와 설치 파일은 비공개 GitHub 저장소에 있으며, 공개 릴리스는 로드맵의 별도 항목입니다.
 
 ******
 
@@ -339,7 +338,7 @@ cache domain: autojs6:r8-compiler:v1
 
 ******
 
-개발은 검증 가능한 게이트 단위로 진행됩니다: G1 계약 동결, G2 provider 구현, G3 호스트 통합, G4 호환성 코퍼스, G5 로컬 서명 릴리스, G6 기기 수용, G7 ART/JNI/Retrace 마무리, G8 비공개 원격 릴리스가 모두 완료되었으며, 각 단계마다 SHA-256에 바인딩된 검토 가능한 증거가 있습니다. 향후 계획 (공개 릴리스, retrace 개방, 문서와 UX, 엔진 업그레이드 유지 보수)과 각 항목의 완료 정의는 다음에 있습니다:
+개발은 검증 가능한 게이트 단위로 진행되었습니다: G1 계약 동결, G2 provider 구현, G3 호스트 통합, G4 호환성 코퍼스, G5 로컬 서명 릴리스, G6 기기 수용, G7 ART/JNI/Retrace 마무리, G8 비공개 원격 릴리스, G10 retrace 개방, G11 문서와 UX가 완료되었으며, 각 단계마다 SHA-256에 바인딩된 검토 가능한 증거가 있습니다. G9 공개 릴리스와 G12 엔진 업그레이드 유지 보수 중 체크되지 않은 항목은 구현되지 않았습니다. 각 항목의 완료 정의와 증거는 다음에 있습니다:
 
 - [체크 가능한 ROADMAP.md 열기](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/ROADMAP.md)
 
@@ -438,7 +437,7 @@ python .python/generate_markdown.py --check
 - AutoJs6 문서: https://supermonster003.github.io/AutoJs6-Documentation
 - R8 프로젝트: https://r8.googlesource.com/r8
 - DEX Compiler 플러그인 (D8): https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler
-- 비공개 릴리스 페이지 (접근 권한 필요): https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/releases/tag/v0.1.0-provider-dev-private.1
+- 릴리스 페이지: https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/releases
 
 
 [16 KB page alignment and build verification](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/16kb.md)

@@ -10,7 +10,7 @@
 
   <p>Standalone R8 compiler plugin for AutoJs6. Compiles script JARs into DEX with the full release profile (shrink + optimize + obfuscate) in an isolated process</p>
 
-  <p><sub>Current stage: private prerelease (source and installers are not public yet)</sub></p>
+  <p><sub>Source and installers are public on GitHub</sub></p>
 </div>
 
 ******
@@ -108,7 +108,7 @@ Enabling the plugin takes three steps: install a paired AutoJs6 build that conta
 
 - An AutoJs6 build that contains the `runtime.loadJarWithR8()` integration (representative verified build: AutoJs6 6.8.0 (build 5276)); older hosts have neither the entry nor the corresponding developer-options item.
 - Host and plugin must come from the same trusted source and carry the same signature; with mismatched signatures the plugin cannot be selected -- use install packages released (or built) as a pair.
-- The plugin is currently in a private prerelease stage; installers come from the private GitHub prerelease or a local build. Obtain them together with the paired host.
+- Installers are available on the GitHub Releases page of this repository, or you can build them yourself.
 - When building yourself, keep the fixed package and service component below unchanged.
 
 The relevant identifiers are:
@@ -181,7 +181,7 @@ Key points:
 
 - Classpath JARs are used only to resolve references at compile time; they are neither packaged into the output nor loaded automatically. Their order matters and is part of the cache identity.
 - Keep and consumer rules must be strict UTF-8 text; rules containing filesystem access, include, input/output redirection, dictionary, and similar dangerous directives are rejected outright (fail-closed).
-- Mapping and the other artifacts are currently verified and stored in the host's private cache; there is no script-facing export entry yet (see ROADMAP).
+- Mapping and the other artifacts are verified and stored in the host's private cache; add an export directory as the last argument (for example `runtime.loadJarWithR8(program, keepRuleFiles, exportDir)`) and the mapping, seeds, usage and retrace metadata are re-hashed and written there. The DEX is not exported.
 - Compilation is not a security review; only load JARs you trust.
 
 #### Keep-rule guide
@@ -244,7 +244,7 @@ A: By design. Calling the R8 entry declares "I need a full release artifact"; a 
 
 **Q: How do I de-obfuscate a stack trace?**
 
-A: Every compilation produces mapping and retrace metadata, which the host verifies and caches; the current version has no script- or UI-facing entry to fetch the mapping yet, and a retrace RPC is on the roadmap. When you build the artifact yourself, use the R8 retrace tool with the mapping you kept to restore stacks.
+A: Every compilation produces mapping and retrace metadata, which the host verifies and caches. Pass an export directory to `runtime.loadJarWithR8()` to get both files, then call `runtime.retraceR8Stack(stackText, mappingPath, retraceMetadataPath)` to restore the stack; you can also restore it on a computer with the R8 retrace tool and the exported mapping.
 
 **Q: Does the plugin access the network or read my files?**
 
@@ -266,10 +266,9 @@ To avoid misunderstandings, the following are explicitly outside this plugin's s
 - No D8 mode, no debug compilation, and no individual switches for shrink/optimize/obfuscate: the profile is fixed to FULL_RELEASE.
 - No implicit rule discovery inside JARs (such as proguard files under META-INF); keep and consumer rules must be provided explicitly with the request.
 - Rules containing filesystem access, include, input/output redirection, mapping import, print, dictionary, or global profile-control directives are rejected (outside protocol 1.0, fail-closed).
-- No retrace RPC; retrace metadata is mapping provenance only, and mapping has no script-facing export yet (both on the ROADMAP).
+- The export directory receives only mapping, seeds, usage and retrace metadata, never the DEX; `runtime.retraceR8Stack()` accepts only a mapping that matches the retrace metadata and refuses any other (fail-closed).
 - No dependency downloading or resolution (no Maven/Gradle integration), no network compilation.
 - No handling of `.aar`, precompiled `.dex`, or `defineClass()` dynamic bytecode; those always take AutoJs6's built-in paths.
-- Private distribution only for now: source and installers live in a private GitHub repository; public release is a separate roadmap item.
 
 ******
 
@@ -339,7 +338,7 @@ To defend against malicious or abnormal input, the protocol sets hard limits on 
 
 ******
 
-Development proceeds through verifiable gates: G1 contract freeze, G2 provider implementation, G3 host integration, G4 compatibility corpus, G5 local signed release, G6 device acceptance, G7 ART/JNI/Retrace closure, and G8 private remote release are all complete, each with SHA-256-bound reviewable evidence. Upcoming plans (public release, retrace availability, docs and UX, engine upgrade maintenance) and the definition of done for each item live in:
+Development proceeded through verifiable gates: G1 contract freeze, G2 provider implementation, G3 host integration, G4 compatibility corpus, G5 local signed release, G6 device acceptance, G7 ART/JNI/Retrace closure, G8 private remote release, G10 retrace availability, and G11 docs and UX are complete, each with SHA-256-bound reviewable evidence; the unchecked items of G9 public release and G12 engine upgrade maintenance were not implemented. The definition of done and the evidence for each item live in:
 
 - [Open the checkable ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/ROADMAP.md)
 
@@ -438,7 +437,7 @@ python .python/generate_markdown.py --check
 - AutoJs6 documentation: https://supermonster003.github.io/AutoJs6-Documentation
 - R8 project: https://r8.googlesource.com/r8
 - DEX Compiler plugin (D8): https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler
-- Private release page (access required): https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/releases/tag/v0.1.0-provider-dev-private.1
+- Release page: https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/releases
 
 
 [16 KB page alignment and build verification](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/16kb.md)

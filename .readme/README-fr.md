@@ -10,7 +10,7 @@
 
   <p>Plugin compilateur R8 autonome pour AutoJs6. Compile les JAR de script en DEX avec le profil release complet (shrink + optimize + obfuscate) dans un processus isolé</p>
 
-  <p><sub>Stade actuel : préversion privée (le code source et les installateurs ne sont pas encore publics)</sub></p>
+  <p><sub>Le code source et les installateurs sont publics sur GitHub</sub></p>
 </div>
 
 ******
@@ -108,7 +108,7 @@ Activer le plugin prend trois étapes : installer un build AutoJs6 apparié cont
 
 - Un build AutoJs6 contenant l'intégration `runtime.loadJarWithR8()` (build représentatif vérifié : AutoJs6 6.8.0 (build 5276)) ; les hôtes plus anciens n'ont ni l'entrée ni l'élément d'options développeur correspondant.
 - L'hôte et le plugin doivent provenir de la même source de confiance et porter la même signature ; avec des signatures différentes le plugin ne peut pas être sélectionné -- utilisez des paquets d'installation publiés (ou compilés) par paire.
-- Le plugin est actuellement en préversion privée ; les installateurs proviennent de la préversion GitHub privée ou d'un build local. Obtenez-les avec l'hôte apparié.
+- Les installateurs sont disponibles sur la page GitHub Releases de ce dépôt ; vous pouvez aussi les compiler vous-même.
 - Si vous compilez vous-même, conservez inchangés le paquet et le composant de service fixes ci-dessous.
 
 Les identifiants concernés sont :
@@ -181,7 +181,7 @@ Points clés :
 
 - Les JAR de classpath ne servent qu'à résoudre les références à la compilation ; ils ne sont ni empaquetés dans la sortie ni chargés automatiquement. Leur ordre compte et fait partie de l'identité de cache.
 - Les règles keep et consumer doivent être du texte UTF-8 strict ; les règles contenant accès au système de fichiers, include, redirection d'entrée/sortie, dictionnaire et directives dangereuses similaires sont rejetées d'emblée (fail-closed).
-- Le mapping et les autres artefacts sont actuellement vérifiés et stockés dans le cache privé de l'hôte ; il n'existe pas encore d'entrée d'export côté script (voir ROADMAP).
+- Le mapping et les autres artefacts sont vérifiés et stockés dans le cache privé de l'hôte ; ajoutez un répertoire d'export en dernier argument (par exemple `runtime.loadJarWithR8(program, keepRuleFiles, exportDir)`) et le mapping, les seeds, l'usage et les métadonnées retrace y sont écrits après une nouvelle vérification de leur hachage. Le DEX n'est pas exporté.
 - La compilation n'est pas un audit de sécurité ; ne chargez que des JAR de confiance.
 
 #### Guide des règles keep
@@ -244,7 +244,7 @@ R : C'est voulu. Appeler l'entrée R8 déclare « j'ai besoin d'un artefact rele
 
 **Q : Comment désobfusquer une pile d'appels ?**
 
-R : Chaque compilation produit un mapping et des métadonnées retrace, que l'hôte vérifie et met en cache ; la version actuelle n'a pas encore d'entrée côté script ou interface pour récupérer le mapping, et un RPC retrace est sur la feuille de route. Quand vous compilez l'artefact vous-même, utilisez l'outil retrace de R8 avec le mapping que vous avez conservé pour restaurer les piles.
+R : Chaque compilation produit un mapping et des métadonnées retrace, que l'hôte vérifie et met en cache. Passez un répertoire d'export à `runtime.loadJarWithR8()` pour obtenir les deux fichiers, puis appelez `runtime.retraceR8Stack(stackText, mappingPath, retraceMetadataPath)` pour restaurer la pile ; vous pouvez aussi la restaurer sur un ordinateur avec l'outil retrace de R8 et le mapping exporté.
 
 **Q : Le plugin accède-t-il au réseau ou lit-il mes fichiers ?**
 
@@ -266,10 +266,9 @@ Pour éviter tout malentendu, les points suivants sont explicitement hors du pé
 - Pas de mode D8, pas de compilation debug, pas d'interrupteurs individuels pour shrink/optimize/obfuscate : le profil est fixé à FULL_RELEASE.
 - Aucune découverte implicite de règles dans les JAR (comme les fichiers proguard sous META-INF) ; les règles keep et consumer doivent être fournies explicitement avec la requête.
 - Les règles contenant accès au système de fichiers, include, redirection d'entrée/sortie, import de mapping, print, dictionnaire ou directives de contrôle global de profil sont rejetées (hors protocole 1.0, fail-closed).
-- Pas de RPC retrace ; les métadonnées retrace ne servent qu'à la provenance du mapping, et le mapping n'a pas encore d'export côté script (les deux figurent sur la ROADMAP).
+- Le répertoire d'export ne reçoit que le mapping, les seeds, l'usage et les métadonnées retrace, jamais le DEX ; `runtime.retraceR8Stack()` n'accepte qu'un mapping conforme aux métadonnées retrace et refuse tout autre (fail-closed).
 - Pas de téléchargement ni de résolution de dépendances (pas d'intégration Maven/Gradle), pas de compilation réseau.
 - Aucune prise en charge de `.aar`, de `.dex` précompilés ou du bytecode dynamique `defineClass()` ; ceux-ci empruntent toujours les voies intégrées d'AutoJs6.
-- Distribution privée seulement pour l'instant : le code source et les installateurs résident dans un dépôt GitHub privé ; la publication publique est un élément séparé de la feuille de route.
 
 ******
 
@@ -339,7 +338,7 @@ Pour se défendre contre les entrées malveillantes ou anormales, le protocole f
 
 ******
 
-Le développement avance par gates vérifiables : G1 gel du contrat, G2 implémentation du provider, G3 intégration hôte, G4 corpus de compatibilité, G5 release locale signée, G6 acceptation sur appareil, G7 clôture ART/JNI/Retrace et G8 release distante privée sont tous terminés, chacun avec des preuves révisables liées à des SHA-256. Les plans à venir (publication publique, disponibilité du retrace, docs et UX, maintenance des mises à niveau du moteur) et la définition de fin de chaque élément se trouvent dans :
+Le développement a avancé par gates vérifiables : G1 gel du contrat, G2 implémentation du provider, G3 intégration hôte, G4 corpus de compatibilité, G5 release locale signée, G6 acceptation sur appareil, G7 clôture ART/JNI/Retrace, G8 release distante privée, G10 disponibilité du retrace et G11 docs et UX sont terminés, chacun avec des preuves révisables liées à des SHA-256 ; les éléments non cochés de G9 publication publique et de G12 maintenance des mises à niveau du moteur n'ont pas été implémentés. La définition de fin et les preuves de chaque élément se trouvent dans :
 
 - [Ouvrir le ROADMAP.md à cocher](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/ROADMAP.md)
 
@@ -438,7 +437,7 @@ python .python/generate_markdown.py --check
 - Documentation AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
 - Projet R8: https://r8.googlesource.com/r8
 - Plugin DEX Compiler (D8): https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler
-- Page de release privée (accès requis): https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/releases/tag/v0.1.0-provider-dev-private.1
+- Page des releases: https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/releases
 
 
 [16 KB page alignment and build verification](https://github.com/SuperMonster003/AutoJs6-Plugin-R8-Compiler/blob/master/docs/16kb.md)
